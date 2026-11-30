@@ -44,10 +44,10 @@ def mount_skills(workspace: Path, backend: str) -> None:
         if destination.exists() or destination.is_symlink():
             raise ValueError(f"refusing to replace existing skill/helper: {destination}")
 
-    # InfiniEvolve captures this repository as a patch. Exclude only the mounted dependencies;
+    # ELLIS captures this repository as a patch. Exclude only the mounted dependencies;
     # research outputs such as .aris/traces must still be archived and inherited.
     if Path(git(workspace, "rev-parse", "--show-toplevel")).resolve() != workspace:
-        raise ValueError("run in the InfiniEvolve session repository root")
+        raise ValueError("run in the ELLIS session repository root")
     if git(workspace, "ls-files", "--", *map(str, mounts)):
         raise ValueError("skill paths are tracked; mount after the session copy is created")
     exclude = Path(git(workspace, "rev-parse", "--git-path", "info/exclude"))
@@ -81,7 +81,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.agent != backend:
                 raise ValueError("use just codex or claude before a custom command")
         else:
-            from infinievolve.local import agent_command
+            from ellis.local import agent_command
             command, _ = agent_command(args.agent)
         mount_skills(Path.cwd().resolve(), backend)
         os.execvpe(command[0], command, {**os.environ, "ARIS_REPO": str(ARIS)})

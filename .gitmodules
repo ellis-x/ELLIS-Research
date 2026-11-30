@@ -1,6 +1,6 @@
-[submodule "vendor/InfiniEvolve"]
+[submodule "vendor/ELLIS"]
 	path = framework
-	url = https://github.com/InfiniEvolve/InfiniEvolve.git
+	url = https://github.com/ellis-x/ELLIS.git
 [submodule "vendor/aris"]
 	path = skills/aris
 	url = https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git

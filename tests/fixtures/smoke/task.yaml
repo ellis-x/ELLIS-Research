@@ -1,7 +1,7 @@
 instruction: |
   This is a scripted integration check, not a research experiment.
   Verify that your native ARIS research skills and helpers are readable, then improve solution.py.
-  Leave any research records in the workspace so InfiniEvolve can archive them.
+  Leave any research records in the workspace so ELLIS can archive them.
 evaluate: ["{python}", "{task}/evaluate.py"]
 metric: {name: mse, direction: min, scale: absolute}
 # The integration test supplies the scripted agent command explicitly.

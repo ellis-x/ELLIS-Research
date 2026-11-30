@@ -25,7 +25,7 @@ def test_real_scheduler_round_trip(tmp_path, backend):
     shutil.copytree(ROOT / "tests/fixtures/smoke", task, ignore=shutil.ignore_patterns("__pycache__"))
     command = shlex.join([sys.executable, str(SCRIPT), backend,
                           "--", sys.executable, str(task / "fake_agent.py")])
-    run = subprocess.run([sys.executable, "-m", "infinievolve.cli", "run", str(task), "--sessions", "3",
+    run = subprocess.run([sys.executable, "-m", "ellis.cli", "run", str(task), "--sessions", "3",
                           "--agent-command", command], capture_output=True, text=True, timeout=45)
     assert run.returncode == 0, run.stdout + run.stderr
     campaign = task / "runs/default"
@@ -49,7 +49,7 @@ def test_real_scheduler_round_trip(tmp_path, backend):
     assert (roots[2] / "input/start.patch").is_file()
     assert "prediction = 2.0" in (roots[2] / "input/start.patch").read_text()
     # Reopening a finished campaign reuses it rather than launching another batch.
-    resumed = subprocess.run([sys.executable, "-m", "infinievolve.cli", "run", str(task)],
+    resumed = subprocess.run([sys.executable, "-m", "ellis.cli", "run", str(task)],
                              capture_output=True, text=True, timeout=15)
     assert resumed.returncode == 0, resumed.stdout + resumed.stderr
     assert len(list(sessions.glob("*/node.json"))) == len(roots)
@@ -85,7 +85,7 @@ def test_custom_command_preserves_stdin_environment_and_exit_code(tmp_path):
 
 @pytest.mark.parametrize("spec", ["codex/example-model:xhigh", "claude/example-model:high"])
 def test_named_agent_reuses_upstream_command(monkeypatch, spec):
-    from infinievolve.local import agent_command
+    from ellis.local import agent_command
     seen = []
     monkeypatch.setattr(script, "mount_skills", lambda *args: None)
     monkeypatch.setattr(script.os, "execvpe", lambda *args: seen.append(args))
